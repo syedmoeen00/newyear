@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dee Dee's Magical New Year</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Playwrite+US+Trad+Guides&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Playwrite US Trad Guides", cursive;
+        font-weight: 400;
+        font-style: normal;
+        background: #000033;
+        color: white;
+        text-align: center;
+        overflow: hidden;
+        height: 100vh;
+        background-image: radial-gradient(
+          circle,
+          rgba(255, 204, 204, 0.2) 1px,
+          transparent 1px
+        );
+        background-size: 40px 40px;
+      }
+      .scene {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        display: none;
+        animation: fadeIn 1.5s ease-in-out;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .star {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        background: yellow;
+        border-radius: 50%;
+        animation: twinkle 2s infinite alternate;
+        cursor: pointer;
+      }
+      @keyframes twinkle {
+        from {
+          opacity: 0.7;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .dee-dee {
+        position: absolute;
+        bottom: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 2.5em;
+        animation: gentleBounce 3s infinite;
+      }
+      @keyframes gentleBounce {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(-5px);
+        }
+      }
+      .paragraph {
+        position: absolute;
+        top: 20%;
+        left: 10%;
+        right: 10%;
+        font-size: 1.4em;
+        line-height: 1.7;
+        background: rgba(0, 0, 51, 0.8);
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        animation: glowIn 2s ease-in-out;
+      }
+      @keyframes glowIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+          box-shadow: 0 0 0 gold;
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+          box-shadow: 0 0 20px gold;
+        }
+      }
+      .highlight {
+        color: gold;
+        font-weight: 600;
+      }
+      .card {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(45deg, pink, purple);
+        border: 2px solid white;
+        border-radius: 10px;
+        position: absolute;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2em;
+        transition: transform 0.3s;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      }
+      .card.flipped {
+        background: white;
+        color: black;
+        transform: rotateY(180deg);
+      }
+      .card.matched {
+        opacity: 0.5;
+        pointer-events: none;
+      }
+      .heart {
+        font-size: 3em;
+        cursor: pointer;
+        animation: subtlePulse 2s infinite;
+      }
+      @keyframes subtlePulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+      button {
+        background: linear-gradient(45deg, #ff69b4, #ffb6c1);
+        border: none;
+        padding: 12px 25px;
+        font-size: 1.1em;
+        font-family: inherit;
+        border-radius: 15px;
+        cursor: pointer;
+        margin: 10px;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+        transition: transform 0.2s;
+      }
+      button:hover {
+        transform: scale(1.05);
+      }
+      #hug-counter {
+        font-size: 2em;
+        color: pink;
+      }
+      .confetti {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: red;
+        animation: gentleFall 4s linear forwards;
+      }
+      @keyframes gentleFall {
+        to {
+          transform: translateY(100vh);
+          opacity: 0;
+        }
+      }
+
+      /* Signature CSS */
+      #signature {
+        position: fixed;
+        bottom: 15px;
+        right: 20px;
+        font-size: 1em;
+        color: #ffcc00;
+        font-family: 'Mountains of Christmas', cursive;
+        opacity: 0.8;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Signature -->
+    <div id="signature">from Aizen</div>
+
+    <div id="scene1" class="scene">
+      <h1 style="color: gold; margin-top: 5%; font-weight: 600">
+        Dee Dee's Magical New Year 🌟
+      </h1>
+      <div class="dee-dee">🌟 Dee Dee 🌟</div>
+      <div
+        class="star"
+        style="top: 25%; left: 25%"
+        onclick="explodeStar(this)"
+      ></div>
+      <div
+        class="star"
+        style="top: 35%; left: 75%"
+        onclick="explodeStar(this)"
+      ></div>
+      <div
+        class="star"
+        style="top: 55%; left: 45%"
+        onclick="explodeStar(this)"
+      ></div>
+      <button onclick="nextScene(2)">Start the Fun Game! 🎮</button>
+    </div>
+
+    <div id="scene2" class="scene">
+      <h2 style="color: pink; margin-top: 5%; font-weight: 600">
+        Memory Match Game 🃏
+      </h2>
+      <p>
+        Click cards to flip and match pairs! Find all to unlock a surprise! 🎁
+      </p>
+      <div
+        id="game-board"
+        style="
+          position: relative;
+          width: 300px;
+          height: 200px;
+          margin: 20px auto;
+        "
+      >
+        <!-- Cards will be generated by JS -->
+      </div>
+      <div id="game-status" style="margin-top: 20px; font-size: 1.2em"></div>
+    </div>
+
+    <div id="scene3" class="scene">
+      <h2 style="color: gold; margin-top: 5%; font-weight: 600">
+        A Special Surprise for Dee Dee! 🎉
+      </h2>
+      <div class="paragraph">
+        Bro, I just wanna say… you mean so much to me like seriously, life
+        wouldn’t be the same without you.... I hope this year brings you all the
+        good stuff, laughs, crazy fun moments, and everything that makes you
+        happy... And no matter what, I’ve got your back...Always.... I’ll be
+        there for the wins, the fails, the late-night talks, everything...
+        You’re my little <span class="highlight">Dee Dee</span>, my sunshine,
+        and I just want you to have the best year ever....<span
+          class="highlight"
+          >Love you loads ❤️</span
+        >
+      </div>
+      <div class="dee-dee">🌟 To Dee Dee 🌟</div>
+      <button
+        style="
+          position: absolute;
+          bottom: 10%;
+          left: 50%;
+          transform: translateX(-50%);
+        "
+        onclick="nextScene(4)"
+      >
+        To the Finale!!!
+      </button>
+    </div>
+
+    <div id="scene4" class="scene">
+      <h2 style="color: red; margin-top: 5%; font-weight: 600">
+        Fireworks Finale 🎆
+      </h2>
+      <div class="dee-dee">🎆 Lubjuuuuu Dee Dee 🎆</div>
+      <div class="heart" onclick="addHug()">❤️</div>
+      <div id="hug-counter">Hugs: 0</div>
+      <div id="confetti-container"></div>
+      <button onclick="nextScene(1)">Restart 🔄</button>
+    </div>
+
+    <script>
+      let currentScene = 1;
+      let hugCount = 0;
+      let flippedCards = [];
+      let matchedPairs = 0;
+      const totalPairs = 3;
+      const cardSymbols = ["💖", "🌟", "🐰", "💖", "🌟", "🐰"]; // Pairs
+
+      function nextScene(sceneNum) {
+        document.getElementById("scene" + currentScene).style.display = "none";
+        document.getElementById("scene" + sceneNum).style.display = "block";
+        currentScene = sceneNum;
+        if (sceneNum === 2) {
+          initGame();
+        }
+      }
+
+      function explodeStar(star) {
+        star.style.animation = "none";
+        star.style.transform = "scale(2)";
+        setTimeout(() => star.remove(), 500);
+      }
+
+      function initGame() {
+        const board = document.getElementById("game-board");
+        board.innerHTML = "";
+        flippedCards = [];
+        matchedPairs = 0;
+        const shuffledSymbols = cardSymbols.sort(() => Math.random() - 0.5);
+        shuffledSymbols.forEach((symbol, index) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.dataset.symbol = symbol;
+          card.dataset.index = index;
+          card.style.left = (index % 3) * 100 + "px";
+          card.style.top = Math.floor(index / 3) * 100 + "px";
+          card.onclick = () => flipCard(card);
+          board.appendChild(card);
+        });
+        document.getElementById("game-status").innerText =
+          "Matches: 0/" + totalPairs;
+      }
+
+      function flipCard(card) {
+        if (
+          flippedCards.length < 2 &&
+          !card.classList.contains("flipped") &&
+          !card.classList.contains("matched")
+        ) {
+          card.classList.add("flipped");
+          card.innerText = card.dataset.symbol;
+          flippedCards.push(card);
+          if (flippedCards.length === 2) {
+            setTimeout(checkMatch, 1000);
+          }
+        }
+      }
+
+      function checkMatch() {
+        const [card1, card2] = flippedCards;
+        if (card1.dataset.symbol === card2.dataset.symbol) {
+          card1.classList.add("matched");
+          card2.classList.add("matched");
+          matchedPairs++;
+          document.getElementById("game-status").innerText =
+            "Matches: " + matchedPairs + "/" + totalPairs;
+          if (matchedPairs === totalPairs) {
+            setTimeout(() => nextScene(3), 1000); // Surprise reveal
+          }
+        } else {
+          card1.classList.remove("flipped");
+          card1.innerText = "";
+          card2.classList.remove("flipped");
+          card2.innerText = "";
+        }
+        flippedCards = [];
+      }
+
+      function addHug() {
+        hugCount++;
+        document.getElementById("hug-counter").innerText = "Hugs: " + hugCount;
+        const container = document.getElementById("confetti-container");
+        for (let i = 0; i < 10; i++) {
+          const confetti = document.createElement("div");
+          confetti.className = "confetti";
+          confetti.style.left = Math.random() * 100 + "%";
+          confetti.style.background = ["red", "blue", "green", "yellow"][
+            Math.floor(Math.random() * 4)
+          ];
+          container.appendChild(confetti);
+          setTimeout(() => confetti.remove(), 4000);
+        }
+      }
+
+      nextScene(1);
+    </script>
+  </body>
+</html>
